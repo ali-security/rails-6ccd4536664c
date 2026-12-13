@@ -39,7 +39,7 @@ jobs:
       # bullseye-security has dropped the package files its index still lists (404).
       - name: Install system dependencies
         run: |
-          sed -i '/bullseye-security/d' /etc/apt/sources.list
+          if [ -f /etc/apt/sources.list ]; then sed -i '/bullseye-security/d' /etc/apt/sources.list; fi
           apt-get update
           apt-get install -y --no-install-recommends libsqlite3-dev libyaml-dev
 
